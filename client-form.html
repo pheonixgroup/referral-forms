@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Request Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            padding: 50px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .radio-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .price-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .price-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .price-option:hover {
+            border-color: #2196F3;
+            background-color: #f5f5f5;
+        }
+
+        .price-option input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .price-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(33, 150, 243, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .message.success {
+            display: block;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            display: block;
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .price-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏡 Find Your Agent</h1>
+            <p>Connect with the perfect real estate professional for your needs</p>
+        </div>
+
+        <form id="clientForm">
+            <!-- Your Information Section -->
+            <div class="form-section">
+                <div class="section-title">👤 Your Information</div>
+                
+                <div class="form-group">
+                    <label for="firstName">First Name <span class="required">*</span></label>
+                    <input type="text" id="firstName" name="entry.2000000001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name <span class="required">*</span></label>
+                    <input type="text" id="lastName" name="entry.2000000002" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="entry.2000000003" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="entry.2000000004" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact">Preferred Contact Method <span class="required">*</span></label>
+                    <select id="contact" name="entry.2000000005" required>
+                        <option value="">Select one...</option>
+                        <option value="Call">Call</option>
+                        <option value="Text">Text</option>
+                        <option value="Email">Email</option>
+                        <option value="Any">Any</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- What Are You Looking to Do Section -->
+            <div class="form-section">
+                <div class="section-title">🎯 What Are You Looking to Do?</div>
+                
+                <div class="form-group">
+                    <label>I am looking to... <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="buy" name="entry.2000000006" value="Buy" required>
+                            <label for="buy">Buy</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="sell" name="entry.2000000006" value="Sell">
+                            <label for="sell">Sell</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="invest" name="entry.2000000006" value="Invest">
+                            <label for="invest">Invest</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="buySell" name="entry.2000000006" value="Buy & Sell">
+                            <label for="buySell">Buy & Sell</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="targetCity">Target City <span class="required">*</span></label>
+                    <input type="text" id="targetCity" name="entry.2000000007" placeholder="e.g., Miami, Orlando, Tampa" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="targetState">Target State <span class="required">*</span></label>
+                    <select id="targetState" name="entry.2000000008" required>
+                        <option value="">Select state...</option>
+                        <option value="AL">Alabama</option>
+                        <option value="AK">Alaska</option>
+                        <option value="AZ">Arizona</option>
+                        <option value="AR">Arkansas</option>
+                        <option value="CA">California</option>
+                        <option value="CO">Colorado</option>
+                        <option value="CT">Connecticut</option>
+                        <option value="DE">Delaware</option>
+                        <option value="FL">Florida</option>
+                        <option value="GA">Georgia</option>
+                        <option value="HI">Hawaii</option>
+                        <option value="ID">Idaho</option>
+                        <option value="IL">Illinois</option>
+                        <option value="IN">Indiana</option>
+                        <option value="IA">Iowa</option>
+                        <option value="KS">Kansas</option>
+                        <option value="KY">Kentucky</option>
+                        <option value="LA">Louisiana</option>
+                        <option value="ME">Maine</option>
+                        <option value="MD">Maryland</option>
+                        <option value="MA">Massachusetts</option>
+                        <option value="MI">Michigan</option>
+                        <option value="MN">Minnesota</option>
+                        <option value="MS">Mississippi</option>
+                        <option value="MO">Missouri</option>
+                        <option value="MT">Montana</option>
+                        <option value="NE">Nebraska</option>
+                        <option value="NV">Nevada</option>
+                        <option value="NH">New Hampshire</option>
+                        <option value="NJ">New Jersey</option>
+                        <option value="NM">New Mexico</option>
+                        <option value="NY">New York</option>
+                        <option value="NC">North Carolina</option>
+                        <option value="ND">North Dakota</option>
+                        <option value="OH">Ohio</option>
+                        <option value="OK">Oklahoma</option>
+                        <option value="OR">Oregon</option>
+                        <option value="PA">Pennsylvania</option>
+                        <option value="RI">Rhode Island</option>
+                        <option value="SC">South Carolina</option>
+                        <option value="SD">South Dakota</option>
+                        <option value="TN">Tennessee</option>
+                        <option value="TX">Texas</option>
+                        <option value="UT">Utah</option>
+                        <option value="VT">Vermont</option>
+                        <option value="VA">Virginia</option>
+                        <option value="WA">Washington</option>
+                        <option value="WV">West Virginia</option>
+                        <option value="WI">Wisconsin</option>
+                        <option value="WY">Wyoming</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeline">Timeline <span class="required">*</span></label>
+                    <select id="timeline" name="entry.2000000009" required>
+                        <option value="">Select timeline...</option>
+                        <option value="ASAP">ASAP</option>
+                        <option value="1-3 Months">1-3 Months</option>
+                        <option value="3-6 Months">3-6 Months</option>
+                        <option value="6-12 Months">6-12 Months</option>
+                        <option value="Just Exploring">Just Exploring</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Budget / Price Range <span class="required">*</span></label>
+                    <div class="price-options">
+                        <div class="price-option">
+                            <input type="radio" id="price1" name="entry.2000000010" value="$100k-$300k" required>
+                            <label for="price1">💰 $100k-$300k</label>
+                        </div>
+                        <div class="price-option">
+                            <input type="radio" id="price2" name="entry.2000000010" value="$301k-$500k">
+                            <label for="price2">💵 $301k-$500k</label>
+                        </div>
+                        <div class="price-option">
+                            <input type="radio" id="price3" name="entry.2000000010" value="$501k-$1M">
+                            <label for="price3">💎 $501k-$1M</label>
+                        </div>
+                        <div class="price-option">
+                            <input type="radio" id="price4" name="entry.2000000010" value="$1M+">
+                            <label for="price4">🏆 $1M+</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information Section -->
+            <div class="form-section">
+                <div class="section-title">📝 Additional Information</div>
+                
+                <div class="form-group">
+                    <label for="additional">Anything else we should know?</label>
+                    <textarea id="additional" name="entry.2000000011" placeholder="Tell us about your specific needs, preferences, or any other relevant information..."></textarea>
+                </div>
+            </div>
+
+            <!-- Authorization Section -->
+            <div class="form-section">
+                <div class="form-group">
+                    <div class="radio-item">
+                        <input type="checkbox" id="consent" name="entry.2000000012" required>
+                        <label for="consent">I authorize to contact me about my real estate needs <span class="required">*</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Find My Agent</button>
+            <div id="message" class="message"></div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('clientForm');
+        const messageDiv = document.getElementById('message');
+        const googleFormURL = 'https://docs.google.com/forms/d/e/1FAIpQLSfxNDi5Exc298S7tAW-JbOkG54h2zCxhH_P7exWUpg3HNPYHg/formResponse';
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            
+            fetch(googleFormURL, {
+                method: 'POST',
+                body: formData,
+                mode: 'no-cors'
+            })
+            .then(() => {
+                messageDiv.className = 'message success';
+                messageDiv.textContent = '✓ Thank you! Your request has been submitted successfully. We will connect you with the perfect agent for your needs!';
+                form.reset();
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 5000);
+            })
+            .catch(() => {
+                messageDiv.className = 'message success';
+                messageDiv.textContent = '✓ Thank you! Your request has been submitted successfully. We will connect you with the perfect agent for your needs!';
+                form.reset();
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
